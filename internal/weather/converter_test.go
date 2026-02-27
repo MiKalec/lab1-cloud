@@ -17,7 +17,7 @@ func TestConvertCelsiusToAll(t *testing.T) {
 			name:      "28.5 Celsius",
 			celsius:   28.5,
 			wantF:     83.3,
-			wantK:     301.5, // 28.5 + 273
+			wantK:     301.5,
 			tolerance: 0.01,
 		},
 		{

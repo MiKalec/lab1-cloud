@@ -76,7 +76,6 @@ func TestWeatherHandler_Success(t *testing.T) {
 	defer weatherServer.Close()
 
 	viaCEPClient := viacep.NewClientWithBaseURL(viaCEPServer.URL)
-	// Use custom HTTP client for viacep to hit our test server
 	weatherClient := weatherapi.NewClientWithBaseURL("test-key", weatherServer.URL)
 	h := NewWeatherHandler(viaCEPClient, weatherClient)
 
@@ -94,11 +93,9 @@ func TestWeatherHandler_Success(t *testing.T) {
 	if resp.TempC != 28.5 {
 		t.Errorf("got temp_C %v, want 28.5", resp.TempC)
 	}
-	// 28.5 * 1.8 + 32 = 83.3
 	if resp.TempF < 83.2 || resp.TempF > 83.4 {
 		t.Errorf("got temp_F %v, want ~83.3", resp.TempF)
 	}
-	// 28.5 + 273 = 301.5
 	if resp.TempK != 301.5 {
 		t.Errorf("got temp_K %v, want 301.5", resp.TempK)
 	}

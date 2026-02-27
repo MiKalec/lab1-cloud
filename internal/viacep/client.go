@@ -9,7 +9,6 @@ import (
 
 const defaultBaseURL = "https://viacep.com.br/ws"
 
-// Response represents the ViaCEP API response.
 type Response struct {
 	CEP        string `json:"cep"`
 	Logradouro string `json:"logradouro"`
@@ -18,18 +17,15 @@ type Response struct {
 	Erro       bool   `json:"erro"`
 }
 
-// Client fetches CEP data from ViaCEP.
 type Client struct {
 	baseURL    string
 	httpClient *http.Client
 }
 
-// NewClient creates a new ViaCEP client with default timeout.
 func NewClient() *Client {
 	return NewClientWithBaseURL(defaultBaseURL)
 }
 
-// NewClientWithBaseURL creates a ViaCEP client with a custom base URL (for testing).
 func NewClientWithBaseURL(baseURL string) *Client {
 	return &Client{
 		baseURL: baseURL,
@@ -39,9 +35,6 @@ func NewClientWithBaseURL(baseURL string) *Client {
 	}
 }
 
-// Lookup fetches address data for the given CEP.
-// Returns the city (localidade) and nil error on success.
-// Returns error if CEP is not found (erro: true) or request fails.
 func (c *Client) Lookup(cep string) (city string, err error) {
 	url := fmt.Sprintf("%s/%s/json/", c.baseURL, cep)
 	req, err := http.NewRequest(http.MethodGet, url, nil)

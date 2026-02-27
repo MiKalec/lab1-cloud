@@ -10,20 +10,17 @@ import (
 	"github.com/MiKalec/lab1-cloud/internal/weatherapi"
 )
 
-// WeatherResponse is the API response for successful temperature lookup.
 type WeatherResponse struct {
 	TempC float64 `json:"temp_C"`
 	TempF float64 `json:"temp_F"`
 	TempK float64 `json:"temp_K"`
 }
 
-// WeatherHandler handles GET /{cep} requests.
 type WeatherHandler struct {
 	viaCEPClient  *viacep.Client
 	weatherClient *weatherapi.Client
 }
 
-// NewWeatherHandler creates a new WeatherHandler.
 func NewWeatherHandler(viaCEP *viacep.Client, weatherAPI *weatherapi.Client) *WeatherHandler {
 	return &WeatherHandler{
 		viaCEPClient:  viaCEP,
@@ -31,7 +28,6 @@ func NewWeatherHandler(viaCEP *viacep.Client, weatherAPI *weatherapi.Client) *We
 	}
 }
 
-// ServeHTTP handles the request.
 func (h *WeatherHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)

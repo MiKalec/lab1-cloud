@@ -12,7 +12,7 @@ import (
 )
 
 func main() {
-	_ = godotenv.Load() // carrega .env se existir (ignora erro se não existir)
+	_ = godotenv.Load()
 
 	port := os.Getenv("PORT")
 	if port == "" {
