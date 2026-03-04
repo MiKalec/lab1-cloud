@@ -14,7 +14,7 @@ func TestClient_Lookup_Success(t *testing.T) {
 		}
 		json.NewEncoder(w).Encode(Response{
 			Localidade: "São Paulo",
-			Erro:       false,
+			Erro:       BoolOrString(false),
 		})
 	}))
 	defer server.Close()
@@ -35,7 +35,7 @@ func TestClient_Lookup_Success(t *testing.T) {
 
 func TestClient_Lookup_NotFound(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		json.NewEncoder(w).Encode(Response{Erro: true})
+		json.NewEncoder(w).Encode(Response{Erro: BoolOrString(true)})
 	}))
 	defer server.Close()
 

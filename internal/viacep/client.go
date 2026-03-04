@@ -4,17 +4,42 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"strconv"
 	"time"
 )
 
 const defaultBaseURL = "https://viacep.com.br/ws"
 
+type BoolOrString bool
+
+func (b *BoolOrString) UnmarshalJSON(data []byte) error {
+	var asBool bool
+	if err := json.Unmarshal(data, &asBool); err == nil {
+		*b = BoolOrString(asBool)
+		return nil
+	}
+
+	var asString string
+	if err := json.Unmarshal(data, &asString); err == nil {
+		parsed, err := strconv.ParseBool(asString)
+		if err != nil {
+			*b = BoolOrString(false)
+			return nil
+		}
+		*b = BoolOrString(parsed)
+		return nil
+	}
+
+	*b = BoolOrString(false)
+	return nil
+}
+
 type Response struct {
-	CEP        string `json:"cep"`
-	Logradouro string `json:"logradouro"`
-	Localidade string `json:"localidade"`
-	UF         string `json:"uf"`
-	Erro       bool   `json:"erro"`
+	CEP        string       `json:"cep"`
+	Logradouro string       `json:"logradouro"`
+	Localidade string       `json:"localidade"`
+	UF         string       `json:"uf"`
+	Erro       BoolOrString `json:"erro"`
 }
 
 type Client struct {
